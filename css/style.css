@@ -1,0 +1,400 @@
+.flower-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #ffd6e8;
+  font-family: 'Quicksand', 'Comic Sans MS', 'Segoe UI', sans-serif;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.3px;
+  text-shadow:
+    0 0 18px rgba(255, 182, 213, 0.55),
+    0 0 35px rgba(224, 179, 255, 0.35),
+    0 2px 4px rgba(0, 0, 0, 0.4);
+  z-index: 10;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  text-align: center;
+  max-width: 70vw;
+  width: 70vw;
+  font-size: clamp(20px, 2.6vmin, 36px);
+  line-height: 1.3;
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+HTML, BODY {
+  height: 100%;
+  overflow: hidden;
+}
+
+BODY {
+  background: #131313;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255, 182, 193, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(221, 160, 221, 0.05) 0%, transparent 40%);
+}
+
+.range {
+  /* display: none; */
+  position: absolute;
+}
+
+.wrapper {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: auto;
+  width: 10vmin;
+  height: 10vmin;
+  font-size: 10vmin;
+  transform: rotateX(-45deg);
+  transform-style: preserve-3d;
+  animation: move-left 1.5s cubic-bezier(.7,0,.3,1) 1 forwards;
+}
+  .bouquet {
+    width: 60vmin;
+    height: 60vmin;
+  }
+.bouquet .flower {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10vmin;
+  height: 10vmin;
+  margin-top: -5vmin;
+  margin-left: -5vmin;
+  transform-style: preserve-3d;
+}
+.flower-1 { transform: translate(0, 0) scale(0.7); }
+.flower-2 { transform: translate(-22vmin, -8vmin) scale(0.5); }
+.flower-3 { transform: translate(22vmin, -8vmin) scale(0.5); }
+.flower-4 { transform: translate(-13vmin, 15vmin) translateZ(-4vmin) scale(0.45); }
+.flower-5 { transform: translate(9vmin, 10vmin) translateZ(-4vmin) scale(0.55); }
+@keyframes move-left {
+  0% {
+    transform: rotateX(-45deg) translateX(0);
+  }
+  100% {
+    transform: rotateX(-45deg) translateX(0);
+  }
+}
+
+@keyframes move-up {
+  0% {
+    transform: rotateX(-45deg) translateY(0);
+  }
+  100% {
+    transform: rotateX(-45deg) translateY(-15vh);
+  }
+}
+
+@media (max-width: 480px) {
+  .wrapper {
+    width: 25vmin !important;
+    height: 25vmin !important;
+    font-size: 15vmin !important;
+    animation: move-up 1.2s cubic-bezier(.7,0,.3,1) 1 forwards !important;
+    left: 50% !important;
+    transform: translateX(-50%) rotateX(-45deg) !important;
+  }
+  .bouquet {
+    width: 110vmin !important;
+    height: 110vmin !important;
+  }
+  .bouquet .flower {
+    width: 18vmin !important;
+    height: 18vmin !important;
+    margin-top: -9vmin !important;
+    margin-left: -9vmin !important;
+  }
+  .flower-1 { transform: translate(0, 0) scale(0.45) !important; }
+  .flower-2 { transform: translate(-32vmin, -14vmin) scale(0.35) !important; }
+  .flower-3 { transform: translate(32vmin, -14vmin) scale(0.35) !important; }
+  .flower-4 { transform: translate(-20vmin, 24vmin) translateZ(-4vmin) scale(0.3) !important; }
+  .flower-5 { transform: translate(20vmin, 24vmin) translateZ(-4vmin) scale(0.3) !important; }
+  .flower-message {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 10vh !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    white-space: normal !important;
+    font-size: clamp(14px, 4.2vmin, 22px) !important;
+    line-height: 1.15 !important;
+    text-align: center !important;
+    max-width: 92vw !important;
+    width: 92vw !important;
+    letter-spacing: -0.5px !important;
+    z-index: 100 !important;
+    word-wrap: break-word !important;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .wrapper {
+    width: 20vmin !important;
+    height: 20vmin !important;
+    font-size: 12vmin !important;
+  }
+  .bouquet {
+    width: 70vmin !important;
+    height: 70vmin !important;
+  }
+  .bouquet .flower {
+    width: 14vmin !important;
+    height: 14vmin !important;
+    margin-top: -7vmin !important;
+    margin-left: -7vmin !important;
+  }
+  .flower-1 { transform: translate(0, 0) scale(0.6) !important; }
+  .flower-2 { transform: translate(-30vmin, -12vmin) scale(0.45) !important; }
+  .flower-3 { transform: translate(30vmin, -12vmin) scale(0.45) !important; }
+  .flower-4 { transform: translate(-18vmin, 22vmin) translateZ(-4vmin) scale(0.4) !important; }
+  .flower-5 { transform: translate(24vmin, 28vmin) translateZ(-4vmin) scale(0.35) !important; }
+  .flower-message {
+    font-size: clamp(16px, 3.8vmin, 28px) !important;
+    max-width: 80vw !important;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .wrapper {
+    width: 15vmin !important;
+    height: 15vmin !important;
+    font-size: 10vmin !important;
+  }
+  .bouquet {
+    width: 65vmin !important;
+    height: 65vmin !important;
+  }
+  .bouquet .flower {
+    width: 12vmin !important;
+    height: 12vmin !important;
+    margin-top: -6vmin !important;
+    margin-left: -6vmin !important;
+  }
+  .flower-1 { transform: translate(0, 0) scale(0.6) !important; }
+  .flower-2 { transform: translate(-30vmin, -12vmin) scale(0.45) !important; }
+  .flower-3 { transform: translate(30vmin, -12vmin) scale(0.45) !important; }
+  .flower-4 { transform: translate(-18vmin, 22vmin) translateZ(-4vmin) scale(0.4) !important; }
+  .flower-5 { transform: translate(24vmin, 28vmin) translateZ(-4vmin) scale(0.35) !important; }
+  .flower-message {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 8vh !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    white-space: normal !important;
+    font-size: clamp(18px, 3.2vmin, 32px) !important;
+    text-align: center !important;
+    max-width: 80vw !important;
+    width: 80vw !important;
+    line-height: 1.2 !important;
+  }
+}
+
+@media (min-width: 1025px) {
+  .wrapper {
+    width: 12vmin !important;
+    height: 12vmin !important;
+    font-size: 8vmin !important;
+  }
+  .bouquet {
+    width: 75vmin !important;
+    height: 75vmin !important;
+  }
+  .bouquet .flower {
+    width: 9vmin !important;
+    height: 9vmin !important;
+    margin-top: -4.5vmin !important;
+    margin-left: -4.5vmin !important;
+  }
+  .flower-1 { transform: translate(0, 0) scale(0.45) !important; }
+  .flower-2 { transform: translate(-30vmin, -12vmin) scale(0.32) !important; }
+  .flower-3 { transform: translate(30vmin, -12vmin) scale(0.32) !important; }
+  .flower-4 { transform: translate(-19vmin, 22vmin) translateZ(-4vmin) scale(0.28) !important; }
+  .flower-5 { transform: translate(19vmin, 22vmin) translateZ(-4vmin) scale(0.28) !important; }
+  .flower-message {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 10vh !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    white-space: normal !important;
+    font-size: clamp(20px, 2.6vmin, 36px) !important;
+    text-align: center !important;
+    max-width: 70vw !important;
+    width: 70vw !important;
+    line-height: 1.2 !important;
+    letter-spacing: -1px !important;
+  }
+}
+
+.flower {
+  width: 10vmin;
+  height: 10vmin;
+  -webkit-animation: rotate-flower 30s linear infinite;
+          animation: rotate-flower 30s linear infinite;
+  transform-style: preserve-3d;
+}
+.flower:before {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 95%;
+  height: 95%;
+  top: 0;
+  right: 10%;
+  bottom: 0;
+  left: -10%;
+  margin: auto;
+  background: radial-gradient(circle, hsl(340,80%,85%) 0%, hsl(320,70%,65%) 60%, hsl(0, 12%, 75%) 100%);   /* Followers - Color de centro */
+  border-radius: 50%;
+  transform: rotateX(90deg);
+}
+
+.petal {
+  position: absolute;
+  z-index: 20;
+  bottom: 80%;
+  left: -10vmin;
+  transform-style: preserve-3d;
+  transform-origin: bottom;
+}
+
+.box {
+  width: 30vmin;
+  transform-style: preserve-3d;
+  transform-origin: bottom;
+  -webkit-animation: rotate-box 12s infinite;
+          animation: rotate-box 12s infinite;
+}
+
+.shape {
+  width: 0.5em;
+  height: 0.5em;
+  margin: auto;
+  background: currentColor;
+  box-shadow: 0.5em 0 0 0, 1em 0 0 0, -1em 0 0 0, -0.5em 0 0 0;
+  border-radius: 50%;
+}
+
+@-webkit-keyframes rotate-box {
+  0% {
+    transform: rotateX(3.5deg);
+  }
+  15% {
+    transform: rotateX(3.5deg);
+  }
+  50% {
+    transform: rotateX(-7deg);
+  }
+  80% {
+    transform: rotateX(-7deg);
+  }
+  100% {
+    transform: rotateX(3.5deg);
+  }
+}
+
+@keyframes rotate-box {
+  0% {
+    transform: rotateX(3.5deg);
+  }
+  15% {
+    transform: rotateX(3.5deg);
+  }
+  50% {
+    transform: rotateX(-7deg);
+  }
+  80% {
+    transform: rotateX(-7deg);
+  }
+  100% {
+    transform: rotateX(3.5deg);
+  }
+}
+@-webkit-keyframes rotate-flower {
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+@keyframes rotate-flower {
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+#galaxy-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+  background: transparent;
+}
+
+/* From Uiverse.io by Spacious74 */
+.container .button {
+  font-family: 'Quicksand', 'Comic Sans MS', 'Segoe UI', sans-serif;
+  font-weight: 600;
+  font-size: 1.2em;
+  padding: 0.7em 1.6em;
+  border-radius: 2em;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(135deg, #ffb3d9 0%, #ffc8e0 50%, #e0b3ff 100%);
+  color: #5a2a5a;
+  cursor: pointer;
+  box-shadow:
+    0 4px 15px rgba(255, 182, 213, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+@media (min-width: 1025px) {
+  .container .button {
+    font-size: 1.6em;
+    padding: 0.8em 2.2em;
+  }
+}
+.container {
+  position: relative;
+  padding: 0;
+  background: transparent;
+  border-radius: 2em;
+  transition: all 0.3s ease;
+}
+.container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 2em;
+  z-index: -10;
+  filter: blur(0);
+  transition: filter 0.3s ease;
+  background: linear-gradient(135deg, #ffb3d9, #e0b3ff);
+}
+.container:hover::before {
+  filter: blur(1em);
+  opacity: 0.7;
+}
+.container:hover .button {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 20px rgba(255, 182, 213, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+.container:active::before {
+  filter: blur(0.2em);
+}
+.container:active .button {
+  transform: translateY(0);
+}
